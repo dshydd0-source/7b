@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>رسالة حب</title>
+  <meta charset="UTF-8">
+
+  <!-- لإضافة الخط العربي الجميل من جوجل -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* الإعدادات الأولية للصفحة */
+    body {
+      background-color: #FFC0CB; /* الخلفية وردي فاتح */
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      text-align: center;
+      transition: background-color 1s ease;
+      overflow: hidden; /* لمنع ظهور أشرطة التمرير */
+    }
+
+    /* حاوية لكل واجهة لتسهيل التنقل */
+    .view {
+      padding: 60px 20px;
+      width: 100%;
+      height: 100vh;
+      box-sizing: border-box;
+      display: none; /* إخفاء جميع الواجهات بشكل افتراضي */
+    }
+    
+    /* إظهار الواجهة الأولى فقط عند التحميل */
+    #initial-view {
+      display: block;
+    }
+    
+    /* الواجهة الأخيرة تحتاج positioning للزر المتحرك */
+    #no-view-5 {
+        position: relative;
+    }
+
+    .love-message {
+      font-size: 72px;
+      color: #FFFFFF;
+      text-shadow: 2px 2px 4px #000000;
+    }
+    .question {
+      margin-top: 40px;
+      font-size: 36px;
+      color: #5D4037;
+      font-weight: bold;
+      line-height: 1.5;
+    }
+    .buttons-container {
+      margin-top: 25px;
+    }
+    .btn {
+      padding: 15px 32px;
+      margin: 0 10px;
+      font-size: 24px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: bold;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover {
+        transform: scale(1.05);
+    }
+    .yes-btn {
+      background-color: #4CAF50;
+    }
+    .no-btn {
+      background-color: #f44336;
+    }
+
+    /* أحجام متدرجة لزر "لا" */
+    .no-btn-small { padding: 12px 28px; font-size: 20px; }
+    .no-btn-tiny { padding: 10px 22px; font-size: 16px; }
+    .no-btn-micro { padding: 8px 18px; font-size: 14px; }
+    .no-btn-nano { padding: 6px 12px; font-size: 12px; }
+    .no-btn-pico { padding: 4px 8px; font-size: 10px; transition: top 0.3s, left 0.3s; } /* أصغر حجم مع حركة ناعمة */
+
+    /* تنسيقات واجهة الاحتفال */
+    #celebration-view {
+      justify-content: center;
+      align-items: center;
+    }
+    .celebration-text {
+      font-size: 60px;
+      color: white;
+      text-align: center;
+      text-shadow: 0 0 15px #FFD700, 0 0 25px #FFD700;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الواجهات مرتبة من 1 إلى 6 -->
+  <div id="initial-view" class="view">
+    <div class="love-message">احبج</div>
+    <div class="question">موافقة تكونين فلانتايني؟!</div>
+    <div class="buttons-container">
+      <button class="btn yes-btn" onclick="showCelebration()">نعم</button>
+      <button class="btn no-btn" onclick="showView('no-view-1')">لا</button>
+    </div>
+  </div>
+
+  <div id="no-view-1" class="view">
+    <div class="question">مريومة بالغلط اختاريتي لا<br>يلا دوسي نعم</div>
+    <div class="buttons-container">
+      <button class="btn yes-btn" onclick="showCelebration()">نعم</button>
+      <button class="btn no-btn no-btn-small" onclick="showView('no-view-2')">لا</button>
+    </div>
+  </div>
+  
+  <div id="no-view-2" class="view">
+    <div class="question">زين هاج لالوباية 🍬<br>وهسه موافقة؟</div>
+    <div class="buttons-container">
+      <button class="btn yes-btn" onclick="showCelebration()">نعم</button>
+      <button class="btn no-btn no-btn-tiny" onclick="showView('no-view-3')">لا</button>
+    </div>
+  </div>
+
+  <div id="no-view-3" class="view">
+    <div class="question">تدرين أن عيونج طالعة تجنن؟!<br>ضحكي يلا وصيري فلانتايني</div>
+    <div class="buttons-container">
+      <button class="btn yes-btn" onclick="showCelebration()">نعم</button>
+      <button class="btn no-btn no-btn-micro" onclick="showView('no-view-4')">لا</button>
+    </div>
+  </div>
+
+  <div id="no-view-4" class="view">
+    <div class="question">ماري؟! احلى بنية بالدنيا انتي<br>ولج حياتي كلها ما شفت احلى من ملامحج<br>أخذي نفس وكوليلي تصيرين فلانتايني؟!</div>
+    <div class="buttons-container">
+      <button class="btn yes-btn" onclick="showCelebration()">نعم</button>
+      <button class="btn no-btn no-btn-nano" onclick="showView('no-view-5')">لا</button>
+    </div>
+  </div>
+  
+  <div id="no-view-5" class="view">
+      <div class="question">جمال، حسن، وملامح تاخذ العقل<br>كلشي يجنن بيج، وهسه موافقة؟</div>
+      <div class="buttons-container">
+          <button class="btn yes-btn" onclick="showCelebration()">نعم</button>
+          <button class="btn no-btn no-btn-pico" id="moving-no-btn" onclick="moveNoButton()">لا</button>
+      </div>
+  </div>
+
+  <!-- واجهة الاحتفال -->
+  <div id="celebration-view" class="view">
+    <div class="celebration-text">كل عام وانتي زوجتي</div>
+  </div>
+
+  <!-- ملف صوت المفرقعات -->
+  <audio id="fireworks-sound" loop>
+    <source src="fireworks.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- مكتبة المفرقعات -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const allViews = document.querySelectorAll('.view');
+    const noButton = document.getElementById('moving-no-btn');
+    let noClickCount = 0; // **الجديد: عداد لضغطات "لا"**
+
+    // دالة عامة لإظهار واجهة معينة وإخفاء البقية
+    function showView(viewId) {
+        allViews.forEach(view => {
+            view.style.display = 'none';
+        });
+        const targetView = document.getElementById(viewId);
+        targetView.style.display = 'block';
+
+        // إذا كانت هذه هي الواجهة الأخيرة، ضع الزر في مكان عشوائي لأول مرة
+        if (viewId === 'no-view-5') {
+            noButton.style.position = 'absolute';
+            moveNoButton(false); // استدعاء أولي بدون زيادة العداد
+        }
+    }
+
+    // دالة تحريك زر "لا"
+    function moveNoButton(increment = true) {
+        if(increment) {
+            noClickCount++;
+        }
+
+        // **الجديد: التحقق من عدد الضغطات**
+        if (noClickCount >= 10) {
+            const finalQuestion = document.querySelector('#no-view-5 .question');
+            finalQuestion.innerHTML = 'ضغطي نعمممممممممممممم'; // تغيير السؤال
+            noButton.style.display = 'none'; // إخفاء زر "لا"
+            return; // إيقاف الدالة
+        }
+
+        const x = Math.random() * (window.innerWidth - noButton.offsetWidth - 20);
+        const y = Math.random() * (window.innerHeight - noButton.offsetHeight - 20);
+
+        noButton.style.left = `${x}px`;
+        noButton.style.top = `${y}px`;
+    }
+
+    // دالة إظهار واجهة الاحتفال
+    function showCelebration() {
+      allViews.forEach(view => { view.style.display = 'none'; });
+      document.body.style.backgroundColor = '#111';
+      document.getElementById('celebration-view').style.display = 'flex';
+      document.getElementById('fireworks-sound').play();
+
+      const duration = 10 * 1000;
+      const animationEnd = Date.now() + duration;
+      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+      function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+      const interval = setInterval(function() {
+        const timeLeft = animationEnd - Date.now();
+        if (timeLeft <= 0) return clearInterval(interval);
+        
+        const particleCount = 50 * (timeLeft / duration);
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+      }, 250);
+    }
+  </script>
+
+</body>
+</html>
+
